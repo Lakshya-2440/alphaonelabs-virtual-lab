@@ -1,0 +1,77 @@
+{# web/virtual_lab/templates/virtual_lab/layout.html #}
+{% extends "base.html" %}
+
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+  <div class="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900">
+    <!-- Header -->
+    <header class="bg-[#111] dark:bg-gray-800 shadow-sm border-b border-[#222]">
+      <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="{% url 'virtual_lab:virtual_lab_home' %}" class="flex items-center gap-3 group">
+          <img src="{% static 'img/image.png' %}" alt="Alpha Science Lab Logo" class="h-8 w-auto object-contain">
+          <span class="text-xl font-medium tracking-tight text-white group-hover:text-gray-200 transition">Alpha Science Lab</span>
+        </a>
+        <nav class="space-x-8 text-gray-300 dark:text-gray-300 font-mono text-sm tracking-widest uppercase">
+          <!-- Home Link -->
+          <a href="{% url 'virtual_lab:virtual_lab_home' %}"
+             class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">{% trans "Home" %}</a>
+          <!-- Physics Dropdown -->
+          <div class="relative group inline-block py-2">
+            <a href="{% url 'virtual_lab:virtual_lab_home' %}" class="inline-block hover:text-indigo-600 dark:hover:text-indigo-400 transition focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              {% trans "Physics" %}
+            </a>
+            <div class="absolute left-0 mt-2 w-48 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-md shadow-lg opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto z-50 before:content-[''] before:absolute before:-top-4 before:left-0 before:w-full before:h-4">
+              <a href="{% url 'virtual_lab:physics_pendulum' %}"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-indigo-50 dark:hover:bg-indigo-900 transition text-xs">{% trans "Pendulum Motion" %}</a>
+              <a href="{% url 'virtual_lab:physics_projectile' %}"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-green-900 transition text-xs">{% trans "Projectile Motion" %}</a>
+              <a href="{% url 'virtual_lab:physics_inclined' %}"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-yellow-50 dark:hover:bg-yellow-900 transition text-xs">{% trans "Inclined Plane" %}</a>
+              <a href="{% url 'virtual_lab:physics_mass_spring' %}"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-purple-50 dark:hover:bg-purple-900 transition text-xs">{% trans "Mass-Spring Oscillation" %}</a>
+              <a href="{% url 'virtual_lab:physics_electrical_circuit' %}"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-teal-50 dark:hover:bg-teal-900 transition text-xs">{% trans "Electrical Circuit" %}</a>
+            </div>
+          </div>
+          <!-- Chemistry Dropdown -->
+          <div class="relative group inline-block py-2">
+            <a href="{% url 'virtual_lab:chemistry_home' %}" class="inline-block hover:text-indigo-600 dark:hover:text-indigo-400 transition focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              {% trans "Chemistry" %}
+            </a>
+            <div class="absolute left-0 mt-2 w-48 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-md shadow-lg opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto z-50 before:content-[''] before:absolute before:-top-4 before:left-0 before:w-full before:h-4">
+              <a href="{% url 'virtual_lab:ph_indicator' %}"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-red-50 dark:hover:bg-red-900 transition text-xs">{% trans "pH Indicator" %}</a>
+              <a href="{% url 'virtual_lab:titration' %}"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-pink-50 dark:hover:bg-pink-900 transition text-xs">{% trans "Titration" %}</a>
+              <a href="{% url 'virtual_lab:reaction_rate' %}"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-orange-900 transition text-xs">{% trans "Reaction Rate" %}</a>
+              <a href="{% url 'virtual_lab:precipitation' %}"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-indigo-50 dark:hover:bg-indigo-900 transition text-xs">{% trans "Precipitation" %}</a>
+              <a href="{% url 'virtual_lab:solubility' %}"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-cyan-50 dark:hover:bg-cyan-900 transition text-xs">{% trans "Solubility" %}</a>
+            </div>
+          </div>
+          <a href="{% url 'virtual_lab:code_editor' %}"
+             class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">{% trans "Code Editor" %}</a>
+        </nav>
+      </div>
+    </header>
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+      {% block virtual_lab_content %}
+      {% endblock virtual_lab_content %}
+    </main>
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+      <div class="max-w-6xl mx-auto px-6 py-4 text-center text-gray-500 dark:text-gray-400 text-sm">
+        © {% now "Y" %} Alpha One Labs. All rights reserved.
+      </div>
+    </footer>
+  </div>
+  <!-- Common JS (e.g., sidebar toggles, utility functions) -->
+  <script src="{% static 'virtual_lab/js/common.js' %}"></script>
+  {% block extra_scripts %}
+  {% endblock extra_scripts %}
+{% endblock content %}

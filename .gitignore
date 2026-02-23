@@ -1,0 +1,13 @@
+db.sqlite3
+*.pyc
+/staticfiles
+.vscode/settings.json
+.vscode/launch.json
+venv/
+/media
+.env*
+backup.json
+.notes
+ansible/inventory.yml
+education-website-*.json
+*.sql
