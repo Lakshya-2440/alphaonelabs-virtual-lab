@@ -1,0 +1,680 @@
+
+
+
+
+<!doctype html>
+<html lang="en" class="overflow-y-scroll">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Alpha One Labs - Open Source Education Platform"
+    />
+    <meta
+      name="keywords"
+      content="education, open source, courses, learning, Alpha One Labs"
+    />
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../../../static/images/image.png" />
+    <link rel="apple-touch-icon" href="../../../static/images/image.png" />
+    <title>
+       Alpha One Labs - Open Source Education Platform 
+    </title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      src="https://js-de.sentry-cdn.com/ca8bad7e1a5a3012bccae7d9bd4f6d3d.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      // Configure Tailwind first
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {},
+        },
+      };
+
+      // Debug flag
+      const DEBUG = true;
+
+      // Logging helper
+      function log(message) {
+        if (DEBUG) {
+          console.log(`[DarkMode] ${message}`);
+        }
+      }
+
+      // Initialize dark mode from localStorage only
+      function initializeDarkMode() {
+        log("Initializing dark mode");
+        const darkModeEnabled = localStorage.getItem("darkMode") === "true";
+        log(`Dark mode enabled in localStorage: ${darkModeEnabled}`);
+
+        if (darkModeEnabled) {
+          document.documentElement.classList.add("dark");
+          log("Added dark class to HTML element");
+        } else if (localStorage.getItem("darkMode") === null) {
+          // Set default to light mode if no preference is set
+          localStorage.setItem("darkMode", "false");
+          log("No preference found, defaulting to light mode");
+        }
+        updateDarkModeIcon();
+      }
+
+      function toggleDarkMode() {
+        log("Toggle dark mode called");
+        const isDark = document.documentElement.classList.toggle("dark");
+        localStorage.setItem("darkMode", isDark.toString());
+        log(`Dark mode toggled to: ${isDark}`);
+        updateDarkModeIcon();
+      }
+
+      function updateDarkModeIcon() {
+        const isDark = document.documentElement.classList.contains("dark");
+        const icon = document.getElementById("darkModeIcon");
+        log(`Updating icon. Dark mode is: ${isDark}`);
+
+        if (icon) {
+          icon.className = isDark ? "fas fa-sun" : "fas fa-moon";
+          icon.title = isDark ? "Switch to Light Mode" : "Switch to Dark Mode";
+          log("Icon updated successfully");
+        } else {
+          log("Warning: Dark mode icon element not found");
+        }
+      }
+
+      // Initialize dark mode immediately and after DOM content loads
+      initializeDarkMode();
+      document.addEventListener("DOMContentLoaded", initializeDarkMode);
+    </script>
+    <!-- Font Awesome (Free CDN) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- jQuery (required for captcha refresh) -->
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      // Toggle the language dropdown
+      function toggleLanguageDropdown() {
+        document.getElementById("language-dropdown").classList.toggle("hidden");
+      }
+      // Toggle the user dropdown
+      function toggleUserDropdown() {
+        document.getElementById("user-dropdown").classList.toggle("hidden");
+      }
+      // Close dropdowns when clicking outside
+      document.addEventListener("click", function (event) {
+        const languageDropdown = document.getElementById("language-dropdown");
+        const userDropdown = document.getElementById("user-dropdown");
+        const languageButton = event.target.closest(
+          '[onclick="toggleLanguageDropdown()"]',
+        );
+        const userButton = event.target.closest(
+          '[onclick="toggleUserDropdown()"]',
+        );
+
+        if (!languageButton && !languageDropdown.contains(event.target)) {
+          languageDropdown.classList.add("hidden");
+        }
+
+        if (
+          userDropdown &&
+          !userButton &&
+          !userDropdown.contains(event.target)
+        ) {
+          userDropdown.classList.add("hidden");
+        }
+      });
+    </script>
+    <style>
+      /* Force dark mode styles */
+      .dark {
+        color-scheme: dark;
+      }
+
+      /* Light mode defaults */
+      :root {
+        color-scheme: light;
+      }
+
+      html,
+      body {
+        overflow-x: hidden;
+        box-sizing: border-box;
+      }
+
+      /* Hide elements with x-cloak until Alpine.js is ready */
+      [x-cloak] {
+        display: none !important;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+    </style>
+    
+    <link rel="stylesheet" href="../../../static/css/markdown.css" />
+  </head>
+  <body
+    class="min-h-screen flex flex-col bg-white text-gray-900 dark:bg-black dark:text-gray-100 transition-colors duration-300 overflow-x-hidden "
+  >
+      
+  <div class="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900">
+    <!-- Header -->
+    <header class="bg-[#111] dark:bg-gray-800 shadow-sm border-b border-[#222]">
+      <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="../../../virtual_lab/" class="flex items-center gap-3 group">
+          <img src="../../../static/img/image.png" alt="Alpha Science Lab Logo" class="h-8 w-auto object-contain">
+          <span class="text-xl font-medium tracking-tight text-white group-hover:text-gray-200 transition">Alpha Science Lab</span>
+        </a>
+        <nav class="space-x-8 text-gray-300 dark:text-gray-300 font-mono text-sm tracking-widest uppercase">
+          <!-- Home Link -->
+          <a href="../../../virtual_lab/"
+             class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Home</a>
+          <!-- Physics Dropdown -->
+          <div class="relative group inline-block py-2">
+            <a href="../../../virtual_lab/" class="inline-block hover:text-indigo-600 dark:hover:text-indigo-400 transition focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              Physics
+            </a>
+            <div class="absolute left-0 mt-2 w-48 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-md shadow-lg opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto z-50 before:content-[''] before:absolute before:-top-4 before:left-0 before:w-full before:h-4">
+              <a href="../../../virtual_lab/physics/pendulum/"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-indigo-50 dark:hover:bg-indigo-900 transition text-xs">Pendulum Motion</a>
+              <a href="../../../virtual_lab/physics/projectile/"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-green-900 transition text-xs">Projectile Motion</a>
+              <a href="../../../virtual_lab/physics/inclined/"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-yellow-50 dark:hover:bg-yellow-900 transition text-xs">Inclined Plane</a>
+              <a href="../../../virtual_lab/physics/mass_spring/"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-purple-50 dark:hover:bg-purple-900 transition text-xs">Mass-Spring Oscillation</a>
+              <a href="../../../virtual_lab/physics/circuit/"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-teal-50 dark:hover:bg-teal-900 transition text-xs">Electrical Circuit</a>
+            </div>
+          </div>
+          <!-- Chemistry Dropdown -->
+          <div class="relative group inline-block py-2">
+            <a href="../../../virtual_lab/chemistry/" class="inline-block hover:text-indigo-600 dark:hover:text-indigo-400 transition focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              Chemistry
+            </a>
+            <div class="absolute left-0 mt-2 w-48 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-md shadow-lg opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto z-50 before:content-[''] before:absolute before:-top-4 before:left-0 before:w-full before:h-4">
+              <a href="../../../virtual_lab/chemistry/ph-indicator/"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-red-50 dark:hover:bg-red-900 transition text-xs">pH Indicator</a>
+              <a href="../../../virtual_lab/chemistry/titration/"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-pink-50 dark:hover:bg-pink-900 transition text-xs">Titration</a>
+              <a href="../../../virtual_lab/chemistry/reaction-rate/"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-orange-900 transition text-xs">Reaction Rate</a>
+              <a href="../../../virtual_lab/chemistry/precipitation/"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-indigo-50 dark:hover:bg-indigo-900 transition text-xs">Precipitation</a>
+              <a href="../../../virtual_lab/chemistry/solubility/"
+                 class="block px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-cyan-50 dark:hover:bg-cyan-900 transition text-xs">Solubility</a>
+            </div>
+          </div>
+          <a href="../../../virtual_lab/code-editor/"
+             class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Code Editor</a>
+        </nav>
+      </div>
+    </header>
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+      
+  <div class="max-w-5xl mx-auto py-10 px-4">
+    <h1 class="text-3xl font-bold mb-6 dark:text-gray-100">Acid-Base Titration</h1>
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Controls -->
+      <div class="space-y-4">
+        <label class="block">
+          <span class="text-gray-700 dark:text-gray-300">Acid Conc (M)</span>
+          <input id="acid-conc"
+                 type="number"
+                 value="0.1"
+                 step="0.01"
+                 min="0.01"
+                 class="w-full px-2 py-1 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-teal-300 dark:bg-gray-700 dark:text-gray-100" />
+        </label>
+        <label class="block">
+          <span class="text-gray-700 dark:text-gray-300">Base Conc (M)</span>
+          <input id="base-conc"
+                 type="number"
+                 value="0.1"
+                 step="0.01"
+                 min="0.01"
+                 class="w-full px-2 py-1 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-teal-300 dark:bg-gray-700 dark:text-gray-100" />
+        </label>
+        <label class="block">
+          <span class="text-gray-700 dark:text-gray-300">Acid Volume (mL)</span>
+          <input id="acid-vol"
+                 type="number"
+                 value="25"
+                 step="1"
+                 min="1"
+                 class="w-full px-2 py-1 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-teal-300 dark:bg-gray-700 dark:text-gray-100" />
+        </label>
+        <button onclick="startTitration()"
+                class="w-full bg-teal-600 dark:bg-teal-700 hover:bg-teal-700 dark:hover:bg-teal-800 text-white px-4 py-2 rounded transition">
+          Start Titration
+        </button>
+        <button onclick="resetTitration()"
+                class="w-full bg-gray-400 dark:bg-gray-600 hover:bg-gray-500 dark:hover:bg-gray-700 text-white px-4 py-2 rounded transition">
+          Reset
+        </button>
+        <div class="mt-4 text-gray-800 dark:text-gray-300">
+          <strong>Titrant Added:</strong>
+          <span id="titrant-volume">0</span> mL
+        </div>
+        <div id="hint"
+             class="mt-2 text-lg font-medium text-gray-700 dark:text-gray-400 italic">
+          Adjust the controls and start titration to see hints here...
+        </div>
+        <div id="property"
+             class="mt-2 text-xl font-semibold text-gray-800 dark:text-gray-200">
+          
+        </div>
+      </div>
+      <!-- Canvas + Drop animation -->
+      <div class="col-span-2 relative">
+        <canvas id="titration-canvas"
+                width="600"
+                height="400"
+                class="border rounded bg-white dark:bg-gray-800 shadow"></canvas>
+        <canvas id="drop-canvas"
+                width="600"
+                height="400"
+                class="absolute top-0 left-0 pointer-events-none"></canvas>
+      </div>
+    </div>
+  </div>
+
+    </main>
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+      <div class="max-w-6xl mx-auto px-6 py-4 text-center text-gray-500 dark:text-gray-400 text-sm">
+        © 2026 Alpha One Labs. All rights reserved.
+      </div>
+    </footer>
+  </div>
+  <!-- Common JS (e.g., sidebar toggles, utility functions) -->
+  <script src="../../../static/virtual_lab/js/common.js"></script>
+  
+  <script src="../../../static/virtual_lab/js/chemistry/titration.js"></script>
+
+  
+    <!-- FOOTER -->
+    <footer
+      class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-auto"
+    >
+      <div class="max-w-[90rem] mx-auto px-4 md:px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <!-- LEARNING Column -->
+          <div>
+            <h3 class="text-lg font-bold mb-4 text-gray-700 dark:text-gray-200">
+              LEARNING
+            </h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 flex items-center"
+                >
+                  <i
+                    class="fas fa-book-open mr-2 text-teal-500 w-5 text-center"
+                  ></i
+                  >Courses
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 flex items-center"
+                >
+                  <i
+                    class="fas fa-list-check mr-2 text-teal-500 w-5 text-center"
+                  ></i
+                  >Subjects
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 flex items-center"
+                >
+                  <i
+                    class="fas fa-question-circle mr-2 text-teal-500 w-5 text-center"
+                  ></i
+                  >Quizzes
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 flex items-center"
+                >
+                  <i class="fas fa-video mr-2 text-teal-500 w-5 text-center"></i
+                  >Videos
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 flex items-center"
+                >
+                  <i
+                    class="fas fa-trophy mr-2 text-teal-500 w-5 text-center"
+                  ></i
+                  >Challenges
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 flex items-center"
+                >
+                  <i class="fas fa-users mr-2 text-teal-500 w-5 text-center"></i
+                  >Study Groups
+                </a>
+              </li>
+            </ul>
+          </div>
+          <!-- COMMUNITY Column -->
+          <div>
+            <h3 class="text-lg font-bold mb-4 text-gray-700 dark:text-gray-200">
+              COMMUNITY
+            </h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 flex items-center"
+                >
+                  <i
+                    class="fas fa-comments mr-2 text-teal-500 w-5 text-center"
+                  ></i
+                  >Forum
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 flex items-center"
+                >
+                  <i class="fas fa-blog mr-2 text-teal-500 w-5 text-center"></i
+                  >Blog
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 flex items-center"
+                >
+                  <i
+                    class="fas fa-lightbulb mr-2 text-teal-500 w-5 text-center"
+                  ></i
+                  >Features
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 flex items-center"
+                >
+                  <i class="fas fa-star mr-2 text-teal-500 w-5 text-center"></i
+                  >Success Stories
+                </a>
+              </li>
+            </ul>
+          </div>
+          <!-- RESOURCES & INFO Column -->
+          <div>
+            <h3 class="text-lg font-bold mb-4 text-gray-700 dark:text-gray-200">
+              RESOURCES & INFO
+            </h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="../../../virtual_lab/"
+                  class="text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 flex items-center"
+                >
+                  <i class="fas fa-flask mr-2 text-teal-500 w-5 text-center"></i
+                  >Virtual Lab
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/alphaonelabs/alphaonelabs-education-website/wiki/GSOC-2026-Ideas"
+                  target="_blank"
+                  rel="noopener"
+                  class="text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 flex items-center"
+                >
+                  <i class="fas fa-code mr-2 text-teal-500 w-5 text-center"></i
+                  >GSOC'26
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 flex items-center"
+                >
+                  <i
+                    class="fas fa-chart-line mr-2 text-teal-500 w-5 text-center"
+                  ></i
+                  >Status
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 flex items-center"
+                >
+                  <i
+                    class="fas fa-comment-dots mr-2 text-teal-500 w-5 text-center"
+                  ></i
+                  >Feedback
+                </a>
+              </li>
+              <li>
+                <a
+                  href="##general"
+                  class="text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 flex items-center"
+                >
+                  <i
+                    class="fas fa-file-contract mr-2 text-teal-500 w-5 text-center"
+                  ></i
+                  >Terms
+                </a>
+              </li>
+            </ul>
+          </div>
+          <!-- SOCIAL LINKS Column -->
+          <div>
+            <h3 class="text-lg font-bold mb-4 text-gray-700 dark:text-gray-200">
+              CONNECT WITH US
+            </h3>
+            <div class="flex flex-wrap gap-4">
+              <a
+                href="https://twitter.com/alphaonelabs"
+                target="_blank"
+                rel="noopener"
+                class="flex items-center justify-center h-10 w-10 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-teal-100 dark:hover:bg-teal-900 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+              >
+                <i class="fa-brands fa-x-twitter text-xl"></i>
+              </a>
+              <a
+                href="https://discord.gg/HJtuzTJN3h"
+                target="_blank"
+                rel="noopener"
+                class="flex items-center justify-center h-10 w-10 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-teal-100 dark:hover:bg-teal-900 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+              >
+                <i class="fab fa-discord text-xl"></i>
+              </a>
+              <a
+                href="https://instagram.com/alphaonelabs1"
+                target="_blank"
+                rel="noopener"
+                class="flex items-center justify-center h-10 w-10 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-teal-100 dark:hover:bg-teal-900 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+              >
+                <i class="fab fa-instagram text-xl"></i>
+              </a>
+              <a
+                href="https://facebook.com/alphaonelabs"
+                target="_blank"
+                rel="noopener"
+                class="flex items-center justify-center h-10 w-10 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-teal-100 dark:hover:bg-teal-900 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+              >
+                <i class="fab fa-facebook text-xl"></i>
+              </a>
+              <a
+                href="https://youtube.com/alphaonelabs"
+                target="_blank"
+                rel="noopener"
+                class="flex items-center justify-center h-10 w-10 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-teal-100 dark:hover:bg-teal-900 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+              >
+                <i class="fab fa-youtube text-xl"></i>
+              </a>
+              <a
+                href="https://github.com/AlphaOneLabs"
+                target="_blank"
+                rel="noopener"
+                class="flex items-center justify-center h-10 w-10 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-teal-100 dark:hover:bg-teal-900 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+              >
+                <i class="fab fa-github text-xl"></i>
+              </a>
+              <a
+                href="https://join.slack.com/t/alphaonelabs/shared_invite/zt-3glzypiib-8Lq~UZwWvcCFAjeG5uwcPg"
+                target="_blank"
+                rel="noopener"
+                class="flex items-center justify-center h-10 w-10 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-teal-100 dark:hover:bg-teal-900 hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+              >
+                <i class="fab fa-slack text-xl"></i>
+              </a>
+            </div>
+            <div class="mt-6">
+              <h4
+                class="font-medium text-sm mb-2 text-gray-700 dark:text-gray-300"
+              >
+                SUBSCRIBE TO NEWSLETTER
+              </h4>
+              <form class="flex">
+                <input
+                  type="email"
+                  placeholder="Your email"
+                  class="flex-1 rounded-l-lg bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 px-3 py-2 text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-300 dark:focus:ring-teal-700"
+                />
+                <button
+                  type="submit"
+                  class="rounded-r-lg bg-teal-500 px-4 text-white hover:bg-teal-600 transition-colors"
+                >
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <!-- Copyright and Extra Links -->
+        <div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
+          <div
+            class="flex flex-col md:flex-row justify-between items-center gap-4"
+          >
+            <div class="text-sm text-gray-500 dark:text-gray-400">
+              <p>© 2026 Alpha One Labs. All rights reserved.</p>
+              <p class="mt-1">
+                Last updated: 
+              </p>
+            </div>
+            <div
+              class="flex space-x-4 text-sm text-gray-500 dark:text-gray-400"
+            >
+              <a
+                href="#"
+                class="hover:text-teal-600 dark:hover:text-teal-400"
+                >About Us</a
+              >
+              <a
+                href="##terms"
+                class="hover:text-teal-600 dark:hover:text-teal-400"
+                >Terms & Conditions</a
+              >
+              <a
+                href="##privacy"
+                class="hover:text-teal-600 dark:hover:text-teal-400"
+                >Privacy Policy</a
+              >
+              <a
+                href="##cookies"
+                class="hover:text-teal-600 dark:hover:text-teal-400"
+                >Cookie Policy</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    
+    <script>
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobile-menu");
+        menu.classList.toggle("hidden");
+        document.body.classList.toggle("overflow-hidden");
+      }
+
+      // Close mobile menu when clicking outside
+      document.addEventListener("click", function (event) {
+        const menu = document.getElementById("mobile-menu");
+        const menuButton = event.target.closest(
+          '[onclick="toggleMobileMenu()"]',
+        );
+        const menuContent = event.target.closest(".mobile-menu-content");
+
+        if (!menu.classList.contains("hidden") && !menuButton && !menuContent) {
+          toggleMobileMenu();
+        }
+      });
+
+      // Toggle accordion sections in mobile menu
+      function toggleAccordion(accordionId) {
+        const accordion = document.getElementById(accordionId);
+        const icon = document.getElementById(accordionId + "-icon");
+
+        // Toggle the accordion content
+        accordion.classList.toggle("hidden");
+
+        // Rotate the icon when open
+        if (accordion.classList.contains("hidden")) {
+          icon.classList.remove("rotate-180");
+        } else {
+          icon.classList.add("rotate-180");
+        }
+
+        // Close other accordions
+        const allAccordions = [
+          "learn-accordion",
+          "community-accordion",
+          "resources-accordion",
+          "about-accordion",
+        ];
+        allAccordions.forEach((id) => {
+          if (id !== accordionId) {
+            const otherAccordion = document.getElementById(id);
+            const otherIcon = document.getElementById(id + "-icon");
+            if (
+              otherAccordion &&
+              !otherAccordion.classList.contains("hidden")
+            ) {
+              otherAccordion.classList.add("hidden");
+              otherIcon.classList.remove("rotate-180");
+            }
+          }
+        });
+      }
+    </script>
+     
+  <script src="../../../static/django-browser-reload/reload-listener.js" data-worker-script-path="/static/django-browser-reload/reload-worker.js" data-events-path="/__reload__/events/" defer></script></body>
+</html>
